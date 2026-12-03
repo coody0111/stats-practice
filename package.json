@@ -1,0 +1,10 @@
+{
+  "name": "stats-practice",
+  "private": true,
+  "type": "module",
+  "description": "統計學練習題教學網站（靜態，GitHub Pages）",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage \"tests/*.test.mjs\"",
+    "serve": "python -m http.server 8000"
+  }
+}

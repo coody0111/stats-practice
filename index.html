@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>統計練習簿</title>
+  <meta name="description" content="統計學練習題整理：觀念筆記、23 題題目與解答，依主題分類，可記錄完成進度。">
+  <meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191918" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Cpath d='M7 23h18M9 23v-5M14 23V11M19 23v-8M24 23V8' stroke='%23F7F6F3' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#questions">跳到題目</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="wordmark" href="#top" aria-label="統計練習簿，回到頁首">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26h22M8 26v-6M14 26V12M20 26v-9M26 26V7"/></svg>
+        統計練習簿
+      </a>
+      <nav aria-label="頁面導覽">
+        <a href="#concepts">觀念筆記</a>
+        <a href="#questions">題目</a>
+        <span class="topbar__progress" aria-live="polite"><span data-done-count>0</span> / <span data-total>0</span></span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow">Statistics · Practice set</p>
+      <h1 id="hero-title" data-title>統計學練習題整理</h1>
+      <p class="hero__lede">信賴區間、假設檢定、迴歸、ANOVA 與卡方檢定。先自己算，再打開解答對答案。</p>
+
+      <div class="bento" aria-label="題目總覽">
+        <div class="bento__main">
+          <p class="bento__label">完成進度</p>
+          <p class="bento__big"><span data-done-count>0</span><span class="bento__of">/ <span data-total>0</span> 題</span></p>
+          <div class="meter" role="progressbar" aria-label="完成進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-meter></span></div>
+          <dl class="bento__stats">
+            <div><dt>完整解答</dt><dd data-count-status="solved">0</dd></div>
+            <div><dt>部分解答</dt><dd data-count-status="partial">0</dd></div>
+            <div><dt>尚未討論</dt><dd data-count-status="pending">0</dd></div>
+          </dl>
+        </div>
+        <div class="bento__topics" data-topic-cards></div>
+      </div>
+    </section>
+
+    <section id="concepts" class="concepts wrap" aria-labelledby="concepts-title">
+      <div class="section-head">
+        <h2 id="concepts-title">觀念筆記</h2>
+        <p>容易搞混的地方，寫題前先看一次。</p>
+      </div>
+      <div class="accordion" data-concepts></div>
+    </section>
+
+    <section id="questions" class="questions wrap" aria-labelledby="questions-title" tabindex="-1">
+      <div class="section-head">
+        <h2 id="questions-title">題目</h2>
+        <p>解答預設收起。做完一題就打勾，進度只存在這台裝置的瀏覽器裡。</p>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="篩選題目">
+        <div class="chips" data-topic-filter role="radiogroup" aria-label="主題"></div>
+        <div class="toolbar__row">
+          <div class="segmented" data-status-filter role="radiogroup" aria-label="解答狀態">
+            <button type="button" role="radio" data-value="all">全部</button>
+            <button type="button" role="radio" data-value="solved">完整解答</button>
+            <button type="button" role="radio" data-value="partial">部分解答</button>
+            <button type="button" role="radio" data-value="pending">尚未討論</button>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-hide-done>
+            <span>隱藏已完成</span>
+          </label>
+          <p class="toolbar__count" aria-live="polite" data-result-count></p>
+        </div>
+      </div>
+
+      <ol class="qlist" data-questions></ol>
+      <p class="empty" data-empty hidden>沒有符合條件的題目。換個主題或狀態試試。</p>
+      <p class="loadmsg" data-loading>題目載入中…</p>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>題目與解答整理自課堂練習。題號對照見每題右上角的原題編號。</p>
+    <a href="#top">回到頁首</a>
+  </footer>
+</body>
+</html>
