@@ -52,11 +52,26 @@ $$\text{上界}=\frac{S_1^2}{S_2^2}\times F_{\alpha/2}(n_2-1,n_1-1)$$
 
 > **記法**：下界除以 $F(n_1-1,n_2-1)$，上界乘以自由度對調後的 $F(n_2-1,n_1-1)$，兩個都查右尾 α/2 的值。
 
-### 3. 結論的英文寫法
+### 3. 中央極限定理：樣本夠大，平均數就近似常態
 
-- There is insufficient evidence to conclude that the two population variances are different.
-- Do not reject $H_0$; there is no significant evidence that $\sigma_1^2 \neq \sigma_2^2$.
-- Since the confidence interval contains 1, we cannot conclude that the two population variances differ.
+母體平均數 μ、變異數 σ²，不管母體是什麼分配，只要 n 夠大（一般以 n ≥ 30 為準），從中隨機抽樣：
+
+$$\bar{X}\approx N\left(\mu,\ \frac{\sigma^2}{n}\right),\qquad \sum X_i\approx N(n\mu,\ n\sigma^2)$$
+
+標準化後就能查 Z 表：
+
+$$Z=\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}=\frac{\sum X_i-n\mu}{\sqrt{n}\,\sigma}$$
+
+**什麼時候用**
+
+| 母體分配 | 樣本數 | 怎麼算 | 例題 |
+|---|---|---|---|
+| 常態 | 任何 n | $\bar{X}$ 本來就是常態，不用靠 CLT | [第 10 題](#q10)、[第 13 題](#q13) (1) |
+| 不知道或不是常態 | n 夠大 | 用 CLT 近似常態 | [第 6 題](#q6)（總和）、[第 7 題](#q7)（平均數） |
+| 不知道 | n 小 | CLT 不能用，改用柴比雪夫不等式求下限 | [第 13 題](#q13) (2) |
+| 二項分配 | np、n(1−p) 都 ≥ 5 | CLT 的特例，記得做連續性修正 | [第 16 題](#q16) |
+
+> **記法**：平均數的標準差是 $\sigma/\sqrt{n}$，總和的標準差是 $\sqrt{n}\,\sigma$。n 越大，平均數越集中；總和反而越分散。
 
 ---
 
@@ -292,7 +307,7 @@ Water SS = 1968.54 × 2；Error SS = Total SS − 其他三項 SS。
 
 **(4)** $F=2.775>F_{0.05}(8,135)\approx2.01$，**拒絕 $H_0$**，洗衣粉與水溫之間有交互作用。
 
-**(5)** 應**先檢定交互作用**。交互作用顯著時，表示某一因子的效果會隨另一因子的水準改變，單看主效應會有誤導，所以不能直接解釋主效應。這時應改看各格平均數，例如在每一種水溫下分別比較五種洗衣粉（單純效應分析）。
+**(5)** 應**先檢定交互作用**。交互作用顯著，表示某一因子的效果會隨另一因子的水準改變，這時直接解釋主效應會誤導，應改看各格平均數，例如在每一種水溫下分別比較五種洗衣粉（單純效應分析）。
 
 ### 13.
 

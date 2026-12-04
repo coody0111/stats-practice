@@ -298,10 +298,6 @@ details[open] > summary .pm::after { transform: rotate(0deg); }
 .solution__label small { font-weight: 400; color: var(--muted); margin-left: 0.4rem; }
 .solution__body { padding-top: 0.5rem; }
 .solution[open] .solution__body { animation: unfold var(--slow) var(--ease); }
-.pending-note {
-  margin-top: 1.25rem; border-top: 1px dashed var(--line-strong); padding-top: 0.9rem;
-  color: var(--muted); font-size: 0.9rem;
-}
 
 /* ---------- prose from markdown ---------- */
 .prose > :first-child { margin-top: 0; }

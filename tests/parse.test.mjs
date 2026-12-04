@@ -123,6 +123,9 @@ test('parses the real website.md into 23 questions', () => {
   const doc = parseDocument(md);
   assert.equal(doc.questions.length, 23);
   assert.equal(doc.concepts.length, 3);
+  assert.match(doc.concepts[2].title, /^中央極限定理/);
+  assert.ok(!doc.concepts.some((c) => c.title.includes('英文')));
+  assert.match(doc.concepts[2].md, /\(#q6\)/, 'question links stay untouched');
   const byNum = Object.fromEntries(doc.questions.map((q) => [q.num, q.status]));
   assert.equal(byNum[1], 'pending');
   assert.equal(byNum[4], 'partial');
