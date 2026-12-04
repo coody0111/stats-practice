@@ -86,7 +86,7 @@ function doneButton(num) {
 
 function solutionBlock(q) {
   if (!q.solutionMd) {
-    return html('p', { class: 'pending-note', text: '這題還沒討論，先自己試著寫寫看。' });
+    return html('p', { class: 'pending-note', text: '還沒討論。' });
   }
   const extra = q.solutionLabel.replace(/^解答/, '');
   const label = html('span', { class: 'solution__label', text: '看解答' }, extra ? html('small', { text: extra }) : null);

@@ -1,4 +1,4 @@
-/* 統計練習簿 — minimalist editorial（taste-skill-classics / minimalist-skill） */
+/* 統計學練習題 — minimalist editorial（taste-skill-classics / minimalist-skill） */
 
 :root {
   --canvas: #F7F6F3;
@@ -135,10 +135,6 @@ a:hover { text-decoration-color: var(--ink-strong); }
 
 /* ---------- hero ---------- */
 .hero { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) var(--space-section); }
-.eyebrow {
-  font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase;
-  letter-spacing: 0.12em; color: var(--muted); margin: 0 0 1.25rem;
-}
 .hero h1 {
   font-family: var(--font-serif); font-weight: 700; font-size: var(--text-hero);
   line-height: 1.08; letter-spacing: -0.035em; color: var(--ink-strong);
