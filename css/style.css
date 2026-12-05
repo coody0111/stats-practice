@@ -313,6 +313,17 @@ details[open] > summary .pm::after { transform: rotate(0deg); }
   border-radius: var(--radius-sm); font-size: 0.95rem;
 }
 .prose blockquote p { margin: 0; }
+
+/* 解答裡的「觀念補充」框 */
+.solution__body .prose blockquote {
+  margin: 1.5rem 0 0.5rem; padding: 1rem 1.25rem;
+  background: var(--blue-bg); color: var(--ink);
+  border: 1px solid var(--blue-ink); border-left-width: 4px;
+  font-size: 0.95rem;
+}
+.solution__body .prose blockquote > p:first-child strong { color: var(--blue-ink); font-size: 1.05rem; }
+.solution__body .prose blockquote > * + * { margin-top: 0.6rem; }
+.solution__body .prose blockquote ul { margin: 0; }
 .prose code { font-family: var(--font-mono); font-size: 0.85em; background: var(--canvas); border: 1px solid var(--line); border-radius: 4px; padding: 0.05em 0.35em; }
 .prose .table-scroll { overflow-x: auto; margin: 0 0 1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .prose table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 0; font-variant-numeric: tabular-nums; }
