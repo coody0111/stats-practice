@@ -132,6 +132,7 @@ test('parses the real website.md into 23 questions', () => {
     doc.questions.every((q) => q.status === 'solved'),
     'every question has a complete solution',
   );
+  for (const q of doc.questions) assert.ok(q.keyPoint, `question ${q.num} has no key point`);
   assert.equal(doc.questions[13].source, '自編類似題');
 });
 

@@ -79,6 +79,8 @@ $$Z=\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}=\frac{\sum X_i-n\mu}{\sqrt{n}\,\sigma}$$
 
 ### 1.
 
+**考點**：單一母體變異數的推論：$\dfrac{(n-1)s^2}{\sigma^2}\sim\chi^2(n-1)$；區間的上下界容易寫反（除以右尾的大卡方值得到下界），而且要先求 $\sigma^2$ 的區間再開根號
+
 Fifteen trainees studying a programmed learning unit of a training course required 58.23 minutes to complete the unit, with a standard deviation of 8.5 minutes. Construct a 99% confidence interval for σ. Determine whether there exists significant evidence that σ is different from 10 minutes?
 
 #### 解答
@@ -119,6 +121,8 @@ $$\chi^2=\frac{(n-1)s^2}{\sigma_0^2}=\frac{1011.5}{100}=10.115$$
 
 ### 2.
 
+**考點**：迴歸線通過兩點可直接求斜率與截距；再用 $b=r\,S_Y/S_X$ 反推 r，r 和斜率同號
+
 由依變數 Y 對自變數 X 的迴歸方程式可得 $(\hat{Y}\mid X=1)=0.6$，$(\hat{Y}\mid X=-5)=4.92$，且 $S_X=1.8$，$S_Y=2.7$。
 
 1. 試求迴歸直線 $\hat{Y}=\hat{\alpha}+\hat{\beta}X$。
@@ -152,6 +156,8 @@ $$\hat{\beta}=r\cdot\frac{S_Y}{S_X}\ \Rightarrow\ r=\hat{\beta}\cdot\frac{S_X}{S
 > - 最小平方迴歸線一定通過 $(\bar{X},\ \bar{Y})$，這是另一個常用來求截距的條件。
 
 ### 3.
+
+**考點**：單因子 ANOVA 的平方和分解與 F 檢定；兩組差的信賴區間要用 ANOVA 的 MSE，自由度是 $N-k=15$，不是 10
 
 隨機抽 18 名工人，任意分成三組分別實施 A、B、C 三種訓練方法，訓練完後分別測試每人成績（每小時生產量），資料如下：
 
@@ -250,6 +256,8 @@ $$=9.67\pm2.131\times\sqrt{30.8\times\frac{1}{3}}=9.67\pm2.131\times3.204=9.67\p
 
 ### 4.
 
+**考點**：單尾假設檢定的三種方法（臨界值、p-value、信賴區間）；右尾檢定要配單邊信賴**下界**，α 不除以 2
+
 On Sunday's newspaper, I saw a large supermarket's advertisement say "Enjoy your family shopping in our place, and we will let you check out in 9 minutes." I was very curious and spent several hours randomly collecting a sample of 30 customer waiting times at counters, which produced a mean of 9.8 and standard deviation of 2.5 minutes. With α = 0.05, please help me to complete this hypothesis test by using
 
 1. critical value approach;
@@ -299,6 +307,8 @@ $$\bar{x}-z_{0.05}\frac{s}{\sqrt{n}}=9.8-1.645\times\frac{2.5}{\sqrt{30}}\approx
 
 ### 5.
 
+**考點**：σ 已知的單邊信賴區間：想證明「比較好」就求下界，用 $z_{0.05}=1.645$，看 $\mu_0$ 是否落在區間外
+
 A manufacturing process has produced millions of light bulbs with a mean life μ = 14,000 hours, and σ = 2,000 hours. A new process produced a sample of 25 bulbs with $\bar{X}$ = 14,740 (but assume σ remains unchanged at 2,000). Construct a one-sided 95% confidence interval to show how good the new process is. Do we have sufficient evidence to say that the new process performs better?
 
 #### 解答
@@ -325,6 +335,8 @@ $$\bar{X}-z_{0.05}\,\sigma_{\bar{X}}=14{,}740-1.645\times400=14{,}740-658=\mathb
 
 ### 6.
 
+**考點**：中央極限定理用在**總和**：$\sum X_i\approx N(n\mu,\ n\sigma^2)$，標準差是 $\sqrt{n}\,\sigma$；單位要先換成分鐘
+
 The service time for customers coming through a checkout counter in a retail store are independent random variable with a mean of 1.5 minutes and a variance of 1.0. Please evaluate the possibility that 100 customers can be served in less than 2 hours of total service time.
 
 #### 解答
@@ -350,6 +362,8 @@ $$P\left(\sum X_i<120\right)=P\left(Z<\frac{120-150}{10}\right)=P(Z<-3)=\mathbf{
 
 ### 7.
 
+**考點**：中央極限定理用在**平均數**：$\sigma_{\bar X}=\sigma/\sqrt n$；問平均數就不能用單一個人的 σ
+
 Surveys indicate that an adult between the age 20 and 30 years of age spends a mean of 6 hours per day either watching TV or listening to the radio. The standard deviation of the amount of time spent doing these activities is one hour. If a sample of 49 adults between the ages of 20 and 30 years of age was drawn, what is the probability that the average spend time of the 49 adults is greater than 5.8 hours?
 
 #### 解答
@@ -366,6 +380,8 @@ $$P(\bar{X}>5.8)=P\left(Z>\frac{5.8-6}{1/7}\right)=P(Z>-1.4)=1-0.0808=\mathbf{0.
 > - **個體 vs 平均數**：題目問「a randomly selected adult」用 σ；問「the average of n adults」用 $\sigma/\sqrt{n}$。看清楚題目問哪一個。
 
 ### 8.
+
+**考點**：兩獨立小樣本的合併變異數 t 檢定（df = 23）；用 t 表估計雙尾 p-value 時要乘 2，並寫出常態、獨立、變異數相等三個假設
 
 Two methods for teaching reading were applied to two randomly selected groups of elementary schoolchildren and then compared on the basis of a reading comprehension test given at the end of the learning period. The sample means and variances computed from the test scores are shown in the accompanying table. Do the data present sufficient evidence to indicate a difference in the mean scores for the populations associated with the two teaching methods? What can be said about the attained significance level? What assumptions are required? What would you conclude at the α = .05 level of significance?
 
@@ -411,6 +427,8 @@ $$t=\frac{\bar{Y}_1-\bar{Y}_2}{\sqrt{S_p^2\left(\frac{1}{n_1}+\frac{1}{n_2}\righ
 > - 不拒絕 $H_0$ 不代表證明了兩者相等，只是證據不夠。
 
 ### 9.
+
+**考點**：由離差平方和求最小平方迴歸線與 $R^2$；預測「某一個月」用預測區間，根號裡要多一個「1 +」
 
 The sales manager of a click-and-mortar company believes that internet advertisement is the most effective way to market their products. The sales manager recorded the amount of money spent on advertising and the amount of sales for 20 randomly selected months. The average cost for internet advertising for the 20 months was \$110,000. The average sale volume for the 20 months was \$675,000. The following sample statistics were found from the data for the 20 months.
 
@@ -474,6 +492,8 @@ $$t_{0.025}(18)\cdot s\cdot\sqrt{1+\frac{1}{n}+\frac{(X_0-\bar{X})^2}{S_{XX}}}=2
 
 ### 10.
 
+**考點**：兩獨立常態相減，變異數**相加**；(3)(4) 把每次「甲 > 乙」當成一次試驗，改用二項分配
+
 甲、乙兩組母體都是常態分配，且標準差都等於 4，但甲母體比乙母體的平均數多 4，試問：
 
 1. 從甲、乙兩母體各隨機抽 1 個樣本，抽到甲的樣本比乙的樣本大的機會是多少？
@@ -526,6 +546,8 @@ $$P(W\ge3)=1-(0.00001+0.00027+0.00302)=\mathbf{0.9967}$$
 
 ### 11.
 
+**考點**：卡方適合度檢定：期望次數 = 總數 × 二項機率；p 是題目給定、沒有從資料估計，所以 df = 組數 − 1 = 5
+
 A salesperson makes five calls per day. A sample of 200 days gives the frequencies of sales volumes listed below
 
 | Numbers of Sales | 0 | 1 | 2 | 3 | 4 | 5 |
@@ -567,6 +589,8 @@ $$\chi^2=\sum\frac{(O-E)^2}{E}=\mathbf{12.896}$$
 > - 卡方適合度檢定永遠是**右尾**檢定：差距越大，統計量越大。
 
 ### 12.
+
+**考點**：二因子 ANOVA 補表：自由度與 SS 都可以相加，MS = SS / df；先看交互作用，交互作用顯著時不能直接解釋主效應
 
 Detergent manufacturers frequently make claims about the effectiveness of their products. A consumer protection service decided to test the five best-selling brands of detergent, where each manufacturer claims its product produces the "whitest whites" in all water temperatures. The experiment was conducted in the following way. One hundred fifty white sheets were washed in each brand—10 with cold water, 10 with warm water, and 10 with hot water for each brand. After washing, the "whiteness" scores for each sheet were measured with laser equipment.
 
@@ -640,6 +664,8 @@ a = 5，b = 3，每格 n = 10，N = 5 × 3 × 10 = 150
 
 ### 13.
 
+**考點**：母體常態時 $\bar X$ 也是常態，可以直接查 Z 表；不知道分配又是小樣本時，只能用柴比雪夫不等式求機率下限
+
 已知某校全部大四畢業生之學業成績服從常態分佈，今從該校大四畢業生中隨機抽取 16 位之學業成績。
 
 1. 試求此 16 位之平均學業成績與該校全部大四畢業生之平均成績的差不超過該校全部大四畢業生學業成績標準差之一半的機率。
@@ -679,6 +705,8 @@ $$P\left(|\bar{X}-\mu|<2\sigma_{\bar{X}}\right)\ge1-\frac{1}{2^2}=\mathbf{0.75}$
 ## 第 14–18 題（自編類似題）
 
 ### 14.
+
+**考點**：兩樣本平均數之差的抽樣分配（變異數相加）；樣本標準差的機率要先平方成 $S^2$，再用 $\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2$ 查表
 
 一個常態分配的母群，平均數 μ = 80，標準差 σ = 12。由此母群獨立抽取兩組樣本，$N_1=36$、$N_2=21$。
 
@@ -721,6 +749,8 @@ $$P\approx0.95-0.05=\mathbf{0.90}\quad(\text{精確值 }0.8875)$$
 > - 卡方表只列幾個機率點，題目算出的值不剛好在表上時，找最接近的點估計，並說明是近似值。
 
 ### 15.
+
+**考點**：線性轉換不改變相關係數；但斜率和截距有單位，要換回原始單位的平均數與標準差再算
 
 40 名學生分別測量了體重 X'（kg）與身高 Y'（cm），為了計算方便，先進行資料轉換，使 $X=(X'-60)/5$；$Y=(Y'-170)/4$，經計算獲得下列資料（S 為不偏估計值）：
 
@@ -769,6 +799,8 @@ $$\hat{Y}'=123.66+0.6929\times70=\mathbf{172.16}\ \text{cm}$$
 
 ### 16.
 
+**考點**：二項分配的常態近似加連續性修正；拒絕域在 $H_0$ 下決定，檢定力要在真實的 p = 0.6 下計算
+
 丟一枚銅板 150 次，檢定 $H_0:p=0.5$ 對 $H_1:p>0.5$，α = 0.05，以常態分配近似並做連續性修正。
 
 - (A) 正面次數至少為多少時應拒絕 $H_0$？
@@ -805,6 +837,8 @@ $$\text{檢定力}=P(X\ge86\mid p=0.6)=P\left(Z\ge\frac{85.5-90}{6}\right)=P(Z\g
 > - 常態近似的條件：np 和 n(1 − p) 都 ≥ 5，這題 75 和 75 遠超過。
 
 ### 17.
+
+**考點**：已知 X 預測 Y：條件平均用迴歸線，條件標準差是 $\sigma_Y\sqrt{1-r^2}$；題目給的是母體參數，所以用 Z 而不是 t
 
 某團體中，身高的平均數為 168 cm、標準差為 6 cm；體重的平均數為 60 kg、標準差為 8 kg；身高與體重的相關係數 r = 0.75。已知該團體中某成員體重為 72 kg。
 
@@ -845,6 +879,8 @@ $$P(Y>180\mid X=72)=P\left(Z>\frac{180-174.75}{3.969}\right)=P(Z>1.32)=\mathbf{0
 
 ### 18.
 
+**考點**：兩母體變異數比的 F 信賴區間：下界除以 $F(n_1-1,n_2-1)$，上界乘以自由度對調的 $F(n_2-1,n_1-1)$；看區間是否包含 1
+
 由兩個常態母群各隨機抽取一組樣本，得 $N_1=16$、$S_1^2=20$；$N_2=21$、$S_2^2=12$。
 
 - (A) 求 $\sigma_1^2/\sigma_2^2$ 的 95% 信賴區間。
@@ -883,6 +919,8 @@ There is insufficient evidence to conclude that the two population variances are
 ## 第 19–23 題
 
 ### 19.
+
+**考點**：卡方獨立性檢定：期望次數 = 列總和 × 行總和 / 總數，df = (列數 − 1)(行數 − 1) = 3
 
 Toyota 汽車公司想瞭解其客戶喜愛的車種是否與其婚姻狀況有關（Tercel 與 Camry），因而統計了以下的數據：
 
@@ -940,6 +978,8 @@ $$\chi^2=\mathbf{15.34}$$
 > - 獨立性檢定（一組樣本、兩個變數）和同質性檢定（多組樣本、一個變數）計算方式一樣，差在抽樣設計與假設的寫法。
 
 ### 20.
+
+**考點**：由原始總和算 $S_{XX}$、$S_{YY}$、$S_{XY}$；簡單迴歸中 r 的 t 檢定、斜率的 t 檢定、迴歸 F 檢定三者等價（$F=t^2$）；「某人」要用預測區間
 
 某工管人員研究握力（X）與抬舉重量（Y）之間的關係，他找了 20 位受測者搜集資料，並將結果整理如下：
 
@@ -1021,6 +1061,8 @@ $$84.53\pm2.101\times10.197\times\sqrt{\frac{1}{20}+\frac{6.25}{955}}=84.53\pm5.
 
 ### 21.
 
+**考點**：單因子 ANOVA 的三個假設與 F 檢定；F 顯著後用 MSE 做兩兩 t 檢定（LSD），用 Bonferroni 時結論可能不同
+
 某工管人員欲比較 A、B、C 三種工作方法的產量，他以完全隨機的方式搜集到下列資料，請幫他進行變異數分析（ANOVA）（所有檢定 α = 0.05）。
 
 | A | B | C |
@@ -1097,6 +1139,8 @@ $$t=\frac{\bar{x}_i-\bar{x}_j}{\sqrt{MSE\left(\frac{1}{6}+\frac{1}{6}\right)}},\
 > - 用 MSE（df = 15）而不是只用兩組資料（df = 10）：在變異數同質假設下，MSE 用了全部 18 筆資料估計共同變異數，自由度較大，t 臨界值較小（2.131 vs 2.228）。好處是平均而言的，不保證每次都比較容易顯著，詳細說明見[第 3 題](#q3)的觀念補充。
 
 ### 22.
+
+**考點**：單因子 ANOVA 的 F 檢定；聯合信賴係數至少 94% 要用 Bonferroni：每個區間用 α/3 = 0.02，查 $t_{0.01}(15)$
 
 Eighteen students enrolled in a statistics course were randomly divided into three groups of six students each. Each group was then randomly assigned to one of three instructional modes, augmenting the traditional course materials: (1) programmed text; (2) video tapes; (3) interactive computer programs. At the end of the course, each student was given the same achievement test. The test scores are shown as following: (USS = 119,206)
 
@@ -1187,6 +1231,8 @@ $$s\{\bar{x}_i-\bar{x}_j\}=\sqrt{MSE\left(\frac{1}{6}+\frac{1}{6}\right)}=\sqrt{
 > - 同時信賴區間不含 0，等同於在對應的整體 α 下，該組比較的差異顯著。
 
 ### 23.
+
+**考點**：合併變異數 t 檢定的左尾檢定（df = 26）；用 t 表估計 p-value 的範圍
 
 Assume that X and Y are the normal distribution with the same variance.
 
