@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { filterQuestions, loadDone, saveDone, toggleDone, topicCounts } from '../js/state.js';
+import {
+  addWrong, filterQuestions, loadDone, loadWrong, saveDone, saveWrong, toggleDone, topicCounts,
+} from '../js/state.js';
 import { TOPICS, QUESTION_TOPICS } from '../js/topics.js';
 
 const QS = [
@@ -57,4 +59,42 @@ test('every question 1-23 has at least one known topic', () => {
     assert.ok(list && list.length > 0, `question ${n} has no topic`);
     for (const id of list) assert.ok(ids.has(id), `unknown topic ${id} on ${n}`);
   }
+});
+
+const ALL = { topic: 'all', status: 'all', hideDone: false };
+
+test('addWrong adds and removes one tally without touching the original', () => {
+  const before = {};
+  assert.deepEqual(addWrong(before, 3, 1), { 3: 1 });
+  assert.deepEqual(before, {});
+  assert.deepEqual(addWrong({ 3: 1 }, 3, -1), {});
+  assert.deepEqual(addWrong({}, 3, -1), {}, 'never goes below zero');
+  assert.deepEqual(addWrong({ 3: 5 }, 3, 1), { 3: 6 });
+});
+
+test('loadWrong keeps only positive whole counts', () => {
+  const read = (raw) => loadWrong({ getItem: () => raw });
+  assert.deepEqual(read('{"3":6,"5":-1,"x":2,"7":1.5,"8":"2"}'), { 3: 6 });
+  assert.deepEqual(read('[1,2]'), {});
+  assert.deepEqual(read('not json'), {});
+  assert.deepEqual(read('null'), {});
+  assert.deepEqual(loadWrong(null), {});
+  assert.deepEqual(loadWrong({ getItem: () => { throw new Error('blocked'); } }), {});
+});
+
+test('saveWrong and loadWrong round-trip through storage', () => {
+  const mem = new Map();
+  const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  saveWrong(storage, { 3: 6, 12: 1 });
+  assert.deepEqual(loadWrong(storage), { 3: 6, 12: 1 });
+  assert.doesNotThrow(() => saveWrong({ setItem: () => { throw new Error('full'); } }, { 1: 1 }));
+});
+
+test('onlyWrong keeps missed questions, most-missed first', () => {
+  const pick = (wrong, onlyWrong = true) =>
+    filterQuestions(QS, TOPIC_MAP, { ...ALL, onlyWrong }, new Set(), wrong).map((q) => q.num);
+  assert.deepEqual(pick({ 1: 2, 3: 5 }), [3, 1]);
+  assert.deepEqual(pick({ 2: 1, 3: 1 }), [2, 3], 'ties keep question order');
+  assert.deepEqual(pick({ 1: 2, 3: 5 }, false), [1, 2, 3]);
+  assert.deepEqual(pick({}), []);
 });
