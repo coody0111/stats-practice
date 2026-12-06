@@ -106,3 +106,9 @@ test('tallyStrokes splits a count into 正 characters of five strokes', () => {
   assert.deepEqual(tallyStrokes(6), [5, 1]);
   assert.deepEqual(tallyStrokes(12), [5, 5, 2]);
 });
+
+test('wrong counts are capped so bad data cannot freeze the page', () => {
+  const read = (raw) => loadWrong({ getItem: () => raw });
+  assert.deepEqual(read('{"3":1e308,"4":1000,"5":999}'), { 5: 999 });
+  assert.deepEqual(addWrong({ 3: 999 }, 3, 1), { 3: 999 }, 'stops at 999');
+});

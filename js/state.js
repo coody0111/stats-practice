@@ -2,6 +2,8 @@
 
 const STORAGE_KEY = 'stats-practice:done';
 const WRONG_KEY = 'stats-practice:wrong';
+// 次數上限：超過這個數字的紀錄視為壞資料，避免畫幾百萬個正字讓頁面卡住。
+export const MAX_WRONG = 999;
 
 /**
  * @param {{num:number,status:string}[]} questions
@@ -59,7 +61,7 @@ export function saveDone(storage, done) {
 
 /** 回傳新物件；次數減到 0 就從紀錄移除，不會變成負數。 */
 export function addWrong(wrong, num, delta) {
-  const count = (wrong[num] ?? 0) + delta;
+  const count = Math.min((wrong[num] ?? 0) + delta, MAX_WRONG);
   const next = { ...wrong };
   if (count > 0) next[num] = count;
   else delete next[num];
@@ -72,7 +74,7 @@ export function loadWrong(storage) {
     if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
     const clean = {};
     for (const [key, value] of Object.entries(data)) {
-      if (/^\d+$/.test(key) && Number.isInteger(value) && value > 0) clean[key] = value;
+      if (/^\d+$/.test(key) && Number.isInteger(value) && value > 0 && value <= MAX_WRONG) clean[key] = value;
     }
     return clean;
   } catch {
