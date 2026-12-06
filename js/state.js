@@ -87,3 +87,10 @@ export function saveWrong(storage, wrong) {
     // 無痕模式或封鎖儲存時，次數只留在這次瀏覽。
   }
 }
+
+/** 把次數拆成正字：每 5 次一個完整的「正」，最後一個字畫餘下的筆數。 */
+export function tallyStrokes(count) {
+  const strokes = [];
+  for (let left = count; left > 0; left -= 5) strokes.push(Math.min(left, 5));
+  return strokes;
+}

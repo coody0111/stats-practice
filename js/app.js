@@ -2,7 +2,9 @@
 import { parseDocument } from './parse.js';
 import { protectMath, restoreMath } from './math.js';
 import { TOPICS, QUESTION_TOPICS } from './topics.js';
-import { filterQuestions, loadDone, saveDone, toggleDone, topicCounts } from './state.js';
+import {
+  addWrong, filterQuestions, loadDone, loadWrong, saveDone, saveWrong, tallyStrokes, toggleDone, topicCounts,
+} from './state.js';
 
 const SOURCE = 'website.md';
 const TOPIC_BY_ID = new Map(TOPICS.map((t) => [t.id, t]));
@@ -19,6 +21,7 @@ const storage = (() => {
 let state = {
   questions: [],
   done: loadDone(storage),
+  wrong: loadWrong(storage),
   filter: readFilterFromUrl(),
 };
 
@@ -26,14 +29,15 @@ function readFilterFromUrl() {
   const p = new URLSearchParams(location.search);
   const topic = TOPIC_BY_ID.has(p.get('topic')) ? p.get('topic') : 'all';
   const status = p.get('status') in STATUS_LABEL ? p.get('status') : 'all';
-  return { topic, status, hideDone: p.get('hide') === '1' };
+  return { topic, status, hideDone: p.get('hide') === '1', onlyWrong: p.get('wrong') === '1' };
 }
 
-function writeFilterToUrl({ topic, status, hideDone }) {
+function writeFilterToUrl({ topic, status, hideDone, onlyWrong }) {
   const p = new URLSearchParams();
   if (topic !== 'all') p.set('topic', topic);
   if (status !== 'all') p.set('status', status);
   if (hideDone) p.set('hide', '1');
+  if (onlyWrong) p.set('wrong', '1');
   const query = p.toString();
   history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
 }
@@ -84,6 +88,38 @@ function doneButton(num) {
   return btn;
 }
 
+// 正字筆順：上橫、中豎、中橫、左豎、下橫
+const TALLY_LINES = ['M2 2.5h12', 'M8 2.5v11', 'M8 8h5', 'M4 7v6.5', 'M1.5 13.5h13'];
+
+function tallySvg(count) {
+  return tallyStrokes(count).map((n) =>
+    `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${TALLY_LINES.slice(0, n).join(' ')}"/></svg>`).join('');
+}
+
+function wrongControls(num) {
+  const changeBy = (delta) => () => {
+    state = { ...state, wrong: addWrong(state.wrong, num, delta) };
+    saveWrong(storage, state.wrong);
+    update();
+  };
+  const minus = html('button', { type: 'button', class: 'wrong__minus', 'aria-label': `第 ${num} 題寫錯次數減 1`, text: '−1' });
+  const plus = html('button', { type: 'button', class: 'wrong__plus', 'aria-label': `第 ${num} 題寫錯次數加 1`, text: '寫錯 +1' });
+  minus.addEventListener('click', changeBy(-1));
+  plus.addEventListener('click', changeBy(1));
+  return html('span', { class: 'wrong', 'data-wrong': String(num) }, [
+    html('span', { class: 'wrong__tally', role: 'img' }),
+    html('span', { class: 'wrong__count' }),
+    minus, plus,
+  ]);
+}
+
+function keyPointBlock(q) {
+  if (!q.keyPoint) return null;
+  const el = html('div', { class: 'keypoint' }, [html('span', { class: 'keypoint__label', text: '考點' })]);
+  el.append(prose(q.keyPoint));
+  return el;
+}
+
 function solutionBlock(q) {
   if (!q.solutionMd) return null; // 狀態標籤已經寫「尚未討論」
   const extra = q.solutionLabel.replace(/^解答/, '');
@@ -101,13 +137,14 @@ function questionCard(q, index) {
     html('span', { class: 'q__meta', text: meta ? `原題 ${meta}` : '' }),
     ...topics.map((t) => tag(t.label, t.tone)),
     tag(STATUS_LABEL[q.status], STATUS_TONE[q.status]),
+    wrongControls(q.num),
     doneButton(q.num),
   ]);
   return html('li', { class: 'q reveal', id: `q${q.num}`, 'data-num': String(q.num), style: `--i:${index % 4}` }, [
     html('div', { class: 'q__num', 'aria-hidden': 'true', text: String(q.num).padStart(2, '0') }),
     html('div', { class: 'q__body' }, [
       html('h3', { class: 'visually-hidden', text: `第 ${q.num} 題` }),
-      head, prose(q.bodyMd), solutionBlock(q),
+      head, keyPointBlock(q), prose(q.bodyMd), solutionBlock(q),
     ]),
   ]);
 }
@@ -144,7 +181,7 @@ function buildTopicControls() {
       html('span', { class: 'tcard__n', html: `${counts[t.id] ?? 0}<small>題</small>` }),
     ]);
     card.addEventListener('click', () => {
-      setFilter({ topic: t.id, status: 'all', hideDone: false });
+      setFilter({ topic: t.id, status: 'all', hideDone: false, onlyWrong: false });
       $('#questions').scrollIntoView();
       $('#questions').focus({ preventScroll: true });
     });
@@ -158,6 +195,7 @@ function bindStatusControls() {
     btn.addEventListener('click', () => setFilter({ status: btn.dataset.value }));
   }
   $('[data-hide-done]').addEventListener('change', (e) => setFilter({ hideDone: e.target.checked }));
+  $('[data-only-wrong]').addEventListener('change', (e) => setFilter({ onlyWrong: e.target.checked }));
 }
 
 function updateSummary() {
@@ -174,22 +212,36 @@ function updateSummary() {
 }
 
 function updateControls() {
-  const { topic, status, hideDone } = state.filter;
+  const { topic, status, hideDone, onlyWrong } = state.filter;
   $$('[data-topic]').forEach((el) => el.setAttribute('aria-checked', String(el.dataset.topic === topic)));
   $$('[data-status-filter] button').forEach((el) => el.setAttribute('aria-checked', String(el.dataset.value === status)));
   $('[data-hide-done]').checked = hideDone;
+  $('[data-only-wrong]').checked = onlyWrong;
 }
 
 function update() {
-  const visible = new Set(filterQuestions(state.questions, QUESTION_TOPICS, state.filter, state.done).map((q) => q.num));
-  for (const card of $$('[data-questions] > .q')) {
-    const num = Number(card.dataset.num);
+  const shown = filterQuestions(state.questions, QUESTION_TOPICS, state.filter, state.done, state.wrong);
+  const visible = new Set(shown.map((q) => q.num));
+  const list = $('[data-questions]');
+  const cards = new Map($$('[data-questions] > .q').map((card) => [Number(card.dataset.num), card]));
+  // 只看錯題時依錯誤次數排序，其他時候照題號；隱藏的卡片排在後面。
+  const order = [...shown.map((q) => q.num), ...state.questions.map((q) => q.num).filter((n) => !visible.has(n))];
+  order.forEach((num) => list.append(cards.get(num)));
+  for (const [num, card] of cards) {
     const isDone = state.done.has(num);
     card.hidden = !visible.has(num);
     card.classList.toggle('is-done', isDone);
     const btn = $('[data-done]', card);
     btn.setAttribute('aria-pressed', String(isDone));
     $('span', btn).textContent = isDone ? '已完成' : '完成';
+    const count = state.wrong[num] ?? 0;
+    const box = $('[data-wrong]', card);
+    box.classList.toggle('has-wrong', count > 0);
+    const tally = $('.wrong__tally', box);
+    tally.innerHTML = tallySvg(count);
+    tally.setAttribute('aria-label', `寫錯 ${count} 次`);
+    $('.wrong__count', box).textContent = count > 0 ? String(count) : '';
+    $('.wrong__minus', box).hidden = count === 0;
   }
   $('[data-result-count]').textContent = `顯示 ${visible.size} / ${state.questions.length} 題`;
   $('[data-empty]').hidden = visible.size > 0;

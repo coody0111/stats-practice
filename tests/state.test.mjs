@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  addWrong, filterQuestions, loadDone, loadWrong, saveDone, saveWrong, toggleDone, topicCounts,
+  addWrong, filterQuestions, tallyStrokes, loadDone, loadWrong, saveDone, saveWrong, toggleDone, topicCounts,
 } from '../js/state.js';
 import { TOPICS, QUESTION_TOPICS } from '../js/topics.js';
 
@@ -97,4 +97,12 @@ test('onlyWrong keeps missed questions, most-missed first', () => {
   assert.deepEqual(pick({ 2: 1, 3: 1 }), [2, 3], 'ties keep question order');
   assert.deepEqual(pick({ 1: 2, 3: 5 }, false), [1, 2, 3]);
   assert.deepEqual(pick({}), []);
+});
+
+test('tallyStrokes splits a count into 正 characters of five strokes', () => {
+  assert.deepEqual(tallyStrokes(0), []);
+  assert.deepEqual(tallyStrokes(3), [3]);
+  assert.deepEqual(tallyStrokes(5), [5]);
+  assert.deepEqual(tallyStrokes(6), [5, 1]);
+  assert.deepEqual(tallyStrokes(12), [5, 5, 2]);
 });

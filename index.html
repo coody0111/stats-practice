@@ -65,7 +65,7 @@
     <section id="questions" class="questions wrap" aria-labelledby="questions-title" tabindex="-1">
       <div class="section-head">
         <h2 id="questions-title">題目</h2>
-        <p>打勾的紀錄只存在這台裝置的瀏覽器。</p>
+        <p>完成和寫錯次數只存在這台裝置的瀏覽器。</p>
       </div>
 
       <div class="toolbar" role="group" aria-label="篩選題目">
@@ -80,6 +80,10 @@
           <label class="switch">
             <input type="checkbox" data-hide-done>
             <span>隱藏已完成</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" data-only-wrong>
+            <span>只看錯過的題目</span>
           </label>
           <p class="toolbar__count" aria-live="polite" data-result-count></p>
         </div>
