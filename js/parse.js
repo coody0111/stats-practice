@@ -5,6 +5,7 @@
 //   ## 第 X–Y 題 ...   底下的 ### N.        → 題目
 //   #### 解答...                           → 解答開始
 //   > 解答：尚未討論                        → 尚未討論
+//   **考點**：...（題目內文中單獨一行）       → 考點
 //   ## 題號對照表                           → 原本題號
 
 const CONCEPT_HEADING = '觀念筆記';
@@ -12,6 +13,7 @@ const TOC_HEADING = '目錄';
 const MAPPING_HEADING = '題號對照表';
 const PENDING_LINE = /^>\s*解答：尚未討論\s*$/;
 const PARTIAL_MARK = /討論過的部分|尚未討論/;
+const KEY_POINT_LINE = /^\*\*考點\*\*：(.+)$/;
 
 const heading = (line, level) => {
   const prefix = `${'#'.repeat(level)} `;
@@ -72,11 +74,13 @@ function buildQuestion(item, group, mapping) {
   const num = Number.parseInt(item.title, 10);
   const solutionAt = item.lines.findIndex((l) => heading(l, 4) !== null);
   const bodyLines = solutionAt === -1 ? item.lines : item.lines.slice(0, solutionAt);
-  const body = joinBlock(bodyLines.filter((l) => !PENDING_LINE.test(l)));
+  const keyPointLine = bodyLines.find((l) => KEY_POINT_LINE.test(l.trim()));
+  const keyPoint = keyPointLine ? keyPointLine.trim().match(KEY_POINT_LINE)[1].trim() : null;
+  const body = joinBlock(bodyLines.filter((l) => !PENDING_LINE.test(l) && l !== keyPointLine));
 
   if (solutionAt === -1) {
     return {
-      num, group, bodyMd: rewriteConceptLinks(body), solutionMd: null,
+      num, group, keyPoint, bodyMd: rewriteConceptLinks(body), solutionMd: null,
       solutionLabel: null, status: 'pending', source: mapping.get(num) ?? null,
     };
   }
@@ -85,7 +89,7 @@ function buildQuestion(item, group, mapping) {
   const solution = rewriteConceptLinks(joinBlock(item.lines.slice(solutionAt + 1)));
   const partial = PARTIAL_MARK.test(label) || /尚未討論/.test(solution);
   return {
-    num, group, bodyMd: rewriteConceptLinks(body), solutionMd: solution,
+    num, group, keyPoint, bodyMd: rewriteConceptLinks(body), solutionMd: solution,
     solutionLabel: label, status: partial ? 'partial' : 'solved',
     source: mapping.get(num) ?? null,
   };

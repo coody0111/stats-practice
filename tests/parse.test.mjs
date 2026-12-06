@@ -49,6 +49,8 @@ const SAMPLE = `# 標題
 
 ### 3.
 
+**考點**：單因子 ANOVA，$df = N - k$
+
 題目三
 
 #### 解答
@@ -131,6 +133,15 @@ test('parses the real website.md into 23 questions', () => {
     'every question has a complete solution',
   );
   assert.equal(doc.questions[13].source, '自編類似題');
+});
+
+test('pulls the key point line out of the question body', () => {
+  const { questions } = parseDocument(SAMPLE);
+  const q3 = questions.find((q) => q.num === 3);
+  assert.equal(q3.keyPoint, '單因子 ANOVA，$df = N - k$');
+  assert.doesNotMatch(q3.bodyMd, /考點/);
+  assert.match(q3.bodyMd, /^題目三$/);
+  assert.equal(questions.find((q) => q.num === 1).keyPoint, null);
 });
 
 test('handles CRLF line endings', () => {
