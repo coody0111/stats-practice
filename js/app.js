@@ -226,7 +226,9 @@ function update() {
   const cards = new Map($$('[data-questions] > .q').map((card) => [Number(card.dataset.num), card]));
   // 只看錯題時依錯誤次數排序，其他時候照題號；隱藏的卡片排在後面。
   const order = [...shown.map((q) => q.num), ...state.questions.map((q) => q.num).filter((n) => !visible.has(n))];
-  order.forEach((num) => list.append(cards.get(num)));
+  // 只在順序真的改變時才移動卡片：移動含有焦點的元素會讓鍵盤焦點跳回頁首。
+  const current = [...cards.keys()];
+  if (order.some((num, i) => num !== current[i])) order.forEach((num) => list.append(cards.get(num)));
   for (const [num, card] of cards) {
     const isDone = state.done.has(num);
     card.hidden = !visible.has(num);
