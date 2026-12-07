@@ -120,13 +120,16 @@ function keyPointBlock(q) {
   return el;
 }
 
+// 考點藏在「看解答」裡，打開才看得到；沒有解答的題目改成「看考點」
 function solutionBlock(q) {
-  if (!q.solutionMd) return null; // 狀態標籤已經寫「尚未討論」
-  const extra = q.solutionLabel.replace(/^解答/, '');
-  const label = html('span', { class: 'solution__label', text: '看解答' }, extra ? html('small', { text: extra }) : null);
+  const keyPoint = keyPointBlock(q);
+  if (!q.solutionMd && !keyPoint) return null; // 狀態標籤已經寫「尚未討論」
+  const extra = q.solutionMd ? q.solutionLabel.replace(/^解答/, '') : '';
+  const label = html('span', { class: 'solution__label', text: q.solutionMd ? '看解答' : '看考點' },
+    extra ? html('small', { text: extra }) : null);
   return html('details', { class: 'solution' }, [
     html('summary', {}, [label, plusMinus()]),
-    html('div', { class: 'solution__body' }, prose(q.solutionMd)),
+    html('div', { class: 'solution__body' }, [keyPoint, q.solutionMd ? prose(q.solutionMd) : null]),
   ]);
 }
 
@@ -144,7 +147,7 @@ function questionCard(q, index) {
     html('div', { class: 'q__num', 'aria-hidden': 'true', text: String(q.num).padStart(2, '0') }),
     html('div', { class: 'q__body' }, [
       html('h3', { class: 'visually-hidden', text: `第 ${q.num} 題` }),
-      head, keyPointBlock(q), prose(q.bodyMd), solutionBlock(q),
+      head, prose(q.bodyMd), solutionBlock(q),
     ]),
   ]);
 }
