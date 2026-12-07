@@ -428,7 +428,7 @@ $$t=\frac{\bar{Y}_1-\bar{Y}_2}{\sqrt{S_p^2\left(\frac{1}{n_1}+\frac{1}{n_2}\righ
 
 ### 9.
 
-**考點**：由離差平方和求最小平方迴歸線與 $R^2$；預測「某一個月」用預測區間，根號裡要多一個「1 +」
+**考點**：由離差平方和求最小平方迴歸線與 $R^2$
 
 The sales manager of a click-and-mortar company believes that internet advertisement is the most effective way to market their products. The sales manager recorded the amount of money spent on advertising and the amount of sales for 20 randomly selected months. The average cost for internet advertising for the 20 months was \$110,000. The average sale volume for the 20 months was \$675,000. The following sample statistics were found from the data for the 20 months.
 
@@ -438,12 +438,10 @@ where Y represents the sales volume (in thousands of dollars) and X represents t
 
 1. Calculate the least squares estimated regression line.
 2. Compute the coefficient of determination.
-3. Find a 95% prediction interval for the monthly sales volume if the internet advertising expenditure during one particular month is \$120,000.
-4. What are the necessary assumptions for the validity of the procedure in part (3).
 
 #### 解答（單位：千美元）
 
-**思路**：已給離差平方和與交叉乘積和，直接套最小平方法公式。(3) 是預測「某一個月」的銷售額 → 預測區間，不是平均數的信賴區間。
+**思路**：已給離差平方和與交叉乘積和，直接套最小平方法公式。
 
 記 $S_{XX}=205.3$、$S_{YY}=341.6$、$S_{XY}=198.4$，$\bar{X}=110$、$\bar{Y}=675$，n = 20。
 
@@ -461,30 +459,10 @@ $$R^2=\frac{S_{XY}^2}{S_{XX}S_{YY}}=\frac{198.4^2}{205.3\times341.6}=\mathbf{0.5
 
 銷售額的變異中約 56% 可以由廣告費解釋（相關係數 $r=\sqrt{0.5613}=0.749$）。
 
-**(3) X = 120 時的 95% 預測區間**
-
-- 點預測：$\hat{Y}_0=568.70+0.9664\times120=684.66$
-- $SSE=S_{YY}-bS_{XY}=341.6-0.9664\times198.4=149.87$
-- $s^2=MSE=\dfrac{SSE}{n-2}=\dfrac{149.87}{18}=8.326$，$s=2.886$
-- 誤差範圍：
-
-$$t_{0.025}(18)\cdot s\cdot\sqrt{1+\frac{1}{n}+\frac{(X_0-\bar{X})^2}{S_{XX}}}=2.101\times2.886\times\sqrt{1+\frac{1}{20}+\frac{10^2}{205.3}}=2.101\times2.886\times1.240=7.52$$
-
-- **預測區間 = 684.66 ± 7.52 = (677.15, 692.18)**，約 \$677,150 到 \$692,180
-
-**(4) 需要的假設**
-
-- X 與 Y 是線性關係
-- 誤差項彼此獨立
-- 誤差項服從常態分配
-- 誤差項變異數固定，不隨 X 改變（同質性）
-
 > **觀念補充**
 >
-> - **預測區間 vs 信賴區間**：根號裡的「1 +」來自單一觀察值本身的隨機誤差。估計「廣告費 120 時的**平均**銷售額」用信賴區間（沒有 1），預測「**某一個月**的銷售額」用預測區間（有 1），所以預測區間一定比較寬。
-> - $\dfrac{(X_0-\bar{X})^2}{S_{XX}}$ 這一項表示：$X_0$ 離 $\bar{X}$ 越遠，這一項越大，區間越寬。超出資料範圍做預測（外插）時，問題不只是區間變寬：資料只證明了觀察範圍內是直線關係，範圍外不一定成立，預測可能完全錯。
-> - 自由度是 n − 2，因為估計了 a、b 兩個參數。
-> - (4) 的常態假設是 (3) 能用 t 分配的關鍵；只求 (1) 的最小平方線則不需要常態。
+> - 斜率 $b=S_{XY}/S_{XX}$ 的正負號由 $S_{XY}$ 決定，所以斜率和相關係數 r 一定同號。
+> - 簡單迴歸中 $R^2=r^2$；$R^2$ 只說明直線解釋了多少變異，不代表因果關係。
 
 ---
 
@@ -875,7 +853,7 @@ $$P(Y>180\mid X=72)=P\left(Z>\frac{180-174.75}{3.969}\right)=P(Z>1.32)=\mathbf{0
 >
 > - **迴歸效應**：體重高於平均 1.5 個標準差，預測身高只高於平均 $0.75\times1.5=1.125$ 個標準差。|r| < 1 時，預測值總是比較「靠近平均」。
 > - $\sqrt{1-r^2}$ 是知道 X 後，Y 的不確定性剩下的比例。r = 0.75 時，標準差從 6 降到 3.97；r = 0 時標準差還是 6，知道體重對預測身高沒有任何幫助；r = ±1 時可以完全預測。
-> - 這題給的是**母體**參數，所以用 Z（1.96）；如果是樣本資料估計的迴歸，就要像[第 9 題](#q9)那樣用 t 分配和預測區間公式。
+> - 這題給的是**母體**參數，所以用 Z（1.96）；如果是樣本資料估計的迴歸，就要用 t 分配和預測區間公式：根號裡是 $1+\frac{1}{n}+\frac{(X_0-\bar{X})^2}{S_{XX}}$。
 
 ### 18.
 
@@ -979,7 +957,7 @@ $$\chi^2=\mathbf{15.34}$$
 
 ### 20.
 
-**考點**：由原始總和算 $S_{XX}$、$S_{YY}$、$S_{XY}$；簡單迴歸中 r 的 t 檢定、斜率的 t 檢定、迴歸 F 檢定三者等價（$F=t^2$）；「某人」要用預測區間
+**考點**：由原始總和算 $S_{XX}$、$S_{YY}$、$S_{XY}$；簡單迴歸中 r 的 t 檢定、斜率的 t 檢定、迴歸 F 檢定三者等價（$F=t^2$）
 
 某工管人員研究握力（X）與抬舉重量（Y）之間的關係，他找了 20 位受測者搜集資料，並將結果整理如下：
 
@@ -987,11 +965,10 @@ $$n=20,\ \sum X_i=550,\ \sum Y_i=1620,\ \sum X_i^2=16080,\ \sum Y_i^2=135000,\ \
 
 1. 試求 X 與 Y 間的相關係數 r；並檢定是否顯著（α = 0.05）。
 2. 試求 X 預測 Y 的線型迴歸；並檢定其顯著性（α = 0.05）。
-3. 某人的握力為 30，試求其抬舉重量的 95% 信賴區間。
 
 #### 解答
 
-**思路**：題目只給總和，先算出 $S_{XX}$、$S_{YY}$、$S_{XY}$，後面所有東西都從這三個數出發。(3) 問的是「某人」→ 預測區間。
+**思路**：題目只給總和，先算出 $S_{XX}$、$S_{YY}$、$S_{XY}$，後面所有東西都從這三個數出發。
 
 **前置計算**（n = 20）
 
@@ -1036,28 +1013,10 @@ $F=18.35>F_{0.05}(1,18)=4.41$，**拒絕 $H_0$**，迴歸顯著，握力可以�
 
 也可以用 t 檢定：$t=\dfrac{b}{s/\sqrt{S_{XX}}}=\dfrac{1.4136}{10.197/\sqrt{955}}=\dfrac{1.4136}{0.330}=4.284$，結論相同。
 
-**(3) 握力 30 的人，抬舉重量的 95% 區間**
-
-點預測：$\hat{Y}_0=42.13+1.4136\times30=84.53$
-
-題目問「某人」→ **預測區間**：
-
-$$\hat{Y}_0\pm t_{0.025}(18)\cdot s\sqrt{1+\frac{1}{n}+\frac{(X_0-\bar{X})^2}{S_{XX}}}$$
-
-$$=84.53\pm2.101\times10.197\times\sqrt{1+\frac{1}{20}+\frac{(30-27.5)^2}{955}}=84.53\pm2.101\times10.481=84.53\pm22.02$$
-
-**95% 預測區間：(62.51, 106.55)**
-
-如果問的是「握力 30 的人**平均**抬舉重量」，用信賴區間（根號裡沒有 1）：
-
-$$84.53\pm2.101\times10.197\times\sqrt{\frac{1}{20}+\frac{6.25}{955}}=84.53\pm5.09=(79.44,\ 89.63)$$
-
 > **觀念補充**
 >
 > - 簡單迴歸中，「相關係數檢定 $\rho=0$」、「斜率 t 檢定 $\beta=0$」、「迴歸 F 檢定」三者**完全等價**：t 值都是 4.284，而且 $F=t^2=18.35$。
 > - $R^2=SSR/SST=1908.38/3780=0.505=r^2$。
-> - 預測區間（±22.02）比平均數的信賴區間（±5.09）寬很多：平均數的標準誤只有 2.42，因為多人平均後，個別差異會互相抵消；但預測單一個人時，個人之間的差異（s ≈ 10.2）不會因為樣本數增加而消失。
-> - 題目寫「信賴區間」但對象是「某人」時，正確做法是預測區間；寫作答時可以兩個都列出並說明差別。
 
 ### 21.
 
@@ -1140,7 +1099,7 @@ $$t=\frac{\bar{x}_i-\bar{x}_j}{\sqrt{MSE\left(\frac{1}{6}+\frac{1}{6}\right)}},\
 
 ### 22.
 
-**考點**：單因子 ANOVA 的 F 檢定；聯合信賴係數至少 94% 要用 Bonferroni：每個區間用 α/3 = 0.02，查 $t_{0.01}(15)$
+**考點**：單因子 ANOVA 的 F 檢定：由 USS 算 SST、SSTR、SSE，查 $F_{0.05}(2,15)$
 
 Eighteen students enrolled in a statistics course were randomly divided into three groups of six students each. Each group was then randomly assigned to one of three instructional modes, augmenting the traditional course materials: (1) programmed text; (2) video tapes; (3) interactive computer programs. At the end of the course, each student was given the same achievement test. The test scores are shown as following: (USS = 119,206)
 
@@ -1157,11 +1116,10 @@ To test if the treatment means ($\mu_1,\mu_2,\mu_3$) are the same, answer the fo
 
 1. Explain which test statistic do you use to perform the test.
 2. Perform the test, controlling the α risk at 0.05.
-3. Construct simultaneous confidence intervals for the pairwise comparisons $\mu_1-\mu_2$, $\mu_2-\mu_3$, $\mu_1-\mu_3$ such that the joint confidence coefficient is at least 94%. What information is provided by the confidence intervals?
 
 #### 解答
 
-**思路**：三組獨立樣本比較平均數 → 單因子 ANOVA 的 F 檢定。(3) 要「同時」信賴係數至少 94%，用 Bonferroni 法把 6% 平分給三個區間。
+**思路**：三組獨立樣本比較平均數 → 單因子 ANOVA 的 F 檢定。
 
 **(1) 檢定統計量**
 
@@ -1199,36 +1157,10 @@ $$F=\frac{MSTR}{MSE}=\frac{SSTR/(k-1)}{SSE/(N-k)}\sim F(k-1,\ N-k)=F(2,\ 15)\qua
 
 ⑤ $F=13.22>F_{0.05}(2,15)=3.68$（p ≈ 0.0005），**拒絕 $H_0$**。三種教學輔助方式的平均成績有顯著差異。
 
-**(3) 聯合信賴係數至少 94% 的同時信賴區間**
-
-**Bonferroni 法**：做 g = 3 個區間，聯合信賴係數 $\ge1-\alpha$，取 α = 0.06，每個區間用 $\alpha/g=0.02$，也就是個別 98% 信賴區間：
-
-$$B=t_{1-\alpha/(2g)}(N-k)=t_{0.99}(15)=2.602$$
-
-$$s\{\bar{x}_i-\bar{x}_j\}=\sqrt{MSE\left(\frac{1}{6}+\frac{1}{6}\right)}=\sqrt{34.56\times\frac{1}{3}}=3.394$$
-
-誤差範圍 $=2.602\times3.394=8.83$
-
-| 比較 | 點估計 | 同時信賴區間 | 含 0？ |
-|---|---|---|---|
-| $\mu_1-\mu_2$ | 13.17 | (4.33, 22.00) | 否 |
-| $\mu_2-\mu_3$ | −16.50 | (−25.33, −7.67) | 否 |
-| $\mu_1-\mu_3$ | −3.33 | (−12.17, 5.50) | 是 |
-
-**這些區間提供的資訊**（在至少 94% 的聯合信心下，三句話同時成立）：
-
-- Text 的平均成績比 Videotapes 高，約高 4.3 到 22 分
-- Computer 的平均成績比 Videotapes 高，約高 7.7 到 25.3 分
-- Text 與 Computer 之間沒有顯著差異
-
-也就是：**錄影帶是三者中最差的；文字教材與電腦程式效果相當。**
-
 > **觀念補充**
 >
-> - **Bonferroni 不等式**：g 個事件各自錯的機率是 α/g，「至少一個錯」的機率 ≤ g × α/g = α。所以聯合信賴係數**至少** 1 − α，這就是題目「at least 94%」的由來。
-> - 個別信賴區間 vs 同時信賴區間：三個個別 95% 區間「全部都對」的機率會低於 95%；同時信賴區間保證的是全部一起對的機率。
-> - 也可以用 Tukey 法：$q_{0.94}(3,15)=3.536$，$T=q/\sqrt{2}=2.500$，誤差範圍 8.49，比 Bonferroni 略窄。兩兩比較全部都做時，Tukey 的區間通常比較窄；比較的組數少或只挑幾組時，Bonferroni 較簡單。
-> - 同時信賴區間不含 0，等同於在對應的整體 α 下，該組比較的差異顯著。
+> - USS（$\sum X^2$）是未校正平方和，減掉校正項 $CF=(\sum X)^2/N$ 才是 SST。
+> - F 顯著只表示「至少有一組不同」，不會告訴你是哪幾組；要知道哪幾組不同，還要做事後多重比較。
 
 ### 23.
 
