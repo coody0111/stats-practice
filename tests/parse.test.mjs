@@ -129,8 +129,8 @@ test('parses the real website.md into 29 questions', () => {
   assert.ok(!doc.concepts.some((c) => c.title.includes('英文')));
   assert.match(doc.concepts[2].md, /\(#q6\)/, 'question links stay untouched');
   assert.ok(
-    doc.questions.filter((q) => q.num <= 23).every((q) => q.status === 'solved'),
-    'questions 1-23 have complete solutions',
+    doc.questions.every((q) => q.status === 'solved'),
+    'every question has a complete solution',
   );
   for (const q of doc.questions.filter((x) => x.status === 'solved')) {
     assert.ok(q.keyPoint, `question ${q.num} has no key point`);

@@ -1221,6 +1221,8 @@ p-value < 0.05，和 (2) 的結論一致。
 
 ### 24.
 
+**考點**：從盒鬚圖讀五數摘要；全距、IQR；用中位數在盒子裡的位置判斷偏態
+
 已知 box and whisker plot：
 
 ![第 24 題附圖](images/q24-1.png)
@@ -1230,18 +1232,52 @@ p-value < 0.05，和 (2) 的結論一致。
 3. interquartile range = Q3 − Q1 = ?
 4. 偏態（skewness）sk > 0，< 0 或 = 0？
 
-> 解答：尚未討論
+#### 解答
+
+從圖上讀出五數摘要：最小值 20、$Q_1=50$、中位數 70、$Q_3=80$、最大值 100。
+
+**(1)** 中位數 $m_e=70$（盒子中間那條線）
+
+**(2)** 全距 $R=\max-\min=100-20=80$
+
+**(3)** $IQR=Q_3-Q_1=80-50=30$
+
+**(4)** **sk < 0（左偏）**
+
+- 中位數靠近盒子右邊：$m_e-Q_1=20$，$Q_3-m_e=10$，左半邊比較長
+- 左鬚也比較長：$Q_1-\min=30$，$\max-Q_3=20$
+- 四分位偏態係數 $\dfrac{Q_3+Q_1-2m_e}{Q_3-Q_1}=\dfrac{80+50-140}{30}=-\dfrac{1}{3}<0$
+
+資料往左邊（小的值）拖尾，所以是負偏。
 
 ### 25.
+
+**考點**：用四分位數的間距判斷偏態；IQR 代表中間 50% 資料的範圍
 
 An analysis of a set of data reveals that the first, second and third quartiles are 45, 85, and 105 respectively. Suppose that this data set has only one peak.
 
 1. What do these statistics tell you about the shape of the distribution? Explain your answer.
 2. What does the interquartile range tell you about the data?
 
-> 解答：尚未討論
+#### 解答
+
+**(1) 分布形狀：左偏（negatively skewed）**
+
+$Q_2-Q_1=85-45=40$，$Q_3-Q_2=105-85=20$。
+
+中位數到 $Q_1$ 的距離是到 $Q_3$ 的兩倍，表示比中位數小的那半邊資料散得比較開，分布往左拖尾。題目說只有一個峰，所以峰會偏右、尾巴在左。
+
+四分位偏態係數 $\dfrac{Q_3+Q_1-2Q_2}{Q_3-Q_1}=\dfrac{105+45-170}{60}=-\dfrac{1}{3}<0$，也是左偏。
+
+**(2) 四分位距**
+
+$IQR=Q_3-Q_1=105-45=60$
+
+中間 50% 的資料落在 45 到 105 之間，這段範圍寬 60。IQR 只看中間一半的資料，不受極端值影響，是比全距穩健的離散程度量數。
 
 ### 26.
+
+**考點**：莖葉圖、樣本平均數／變異數／中位數、截尾平均數；偏態對三種中心量數的影響
 
 One of the problems which health service administration must deal is patient dissatisfaction. One common complaint centers on the amount of time that a patient must wait in order to see a doctor. In a survey to investigate waiting times, medical clinic secretaries were asked to record the waiting times (times from arrival at the clinic until seeing the doctors) for a sample of patients. The data for 1 day is given in the following table.
 
@@ -1253,9 +1289,50 @@ Waiting time (minutes)：
 2. Compute the sample mean, variance, and median.
 3. Compute a 10% trimmed mean. How does the trimmed mean compare in value to the mean and median calculated in part (1).
 
-> 解答：尚未討論
+#### 解答
+
+排序後的資料（n = 20）：
+
+2, 5, 8, 11, 14, 15, 16, 17, 19, 22, 25, 26, 29, 29, 33, 34, 43, 45, 58, 78
+
+**(1) 莖葉圖**（莖 = 十位數，葉 = 個位數）
+
+```
+0 | 2 5 8
+1 | 1 4 5 6 7 9
+2 | 2 5 6 9 9
+3 | 3 4
+4 | 3 5
+5 | 8
+6 |
+7 | 8
+```
+
+資料集中在 10～30 分鐘，右邊有 58、78 拖出長尾巴，是 **右偏（positively skewed）**。
+
+**(2) 平均數、變異數、中位數**
+
+$\sum x=529$，$\sum x^2=20575$
+
+$$\bar{x}=\frac{529}{20}=\mathbf{26.45}\text{ 分鐘}$$
+
+$$s^2=\frac{\sum x^2-n\bar{x}^2}{n-1}=\frac{20575-20(26.45)^2}{19}=\frac{6582.95}{19}=\mathbf{346.47}\quad(s=18.61)$$
+
+中位數是第 10、11 個值的平均：$m_e=\dfrac{22+25}{2}=\mathbf{23.5}$ 分鐘
+
+**(3) 10% 截尾平均數**
+
+$20\times10\%=2$，兩端各去掉 2 個值（2、5 和 58、78），剩 16 個：
+
+$$\bar{x}_{tr}=\frac{529-2-5-58-78}{16}=\frac{386}{16}=\mathbf{24.125}\text{ 分鐘}$$
+
+比較：中位數 23.5 < 截尾平均數 24.125 < 平均數 26.45。
+
+平均數被右邊的極端值（78、58）往上拉；截掉兩端後就變小，接近中位數。這也符合 (1) 右偏的判斷：右偏時通常平均數 > 中位數。（題目寫「part (1)」，應該是指 (2) 算出來的平均數和中位數。）
 
 ### 27.
+
+**考點**：兩獨立小樣本、變異數相等 → 合併變異數 t 信賴區間；用信賴區間是否包含 0 做檢定
 
 隨機抽取某大型企業內男性及女性主管各 5 人，調查其月薪如下：（單位：萬元）
 
@@ -1267,15 +1344,66 @@ Waiting time (minutes)：
 1. 請問男女主管平均月薪差異的 95% 信賴區間為何？
 2. 請問我們是否可作結論認為此大型企業在主管薪資給付上有性別歧視的現象？
 
-> 解答：尚未討論
+#### 解答
+
+**思路**：兩組各 5 人，小樣本、母體變異數未知 → 假設常態且變異數相等，用合併變異數的 t。
+
+| | 女性 | 男性 |
+|---|---|---|
+| 總和 | 55 | 80 |
+| 平均 | 11 | 16 |
+| 變異數 $s^2$ | 10 | 21.5 |
+
+（變異數比 21.5 / 10 = 2.15，小於 $F_{0.025}(4,4)=9.60$，變異數相等的假設可以接受。）
+
+**(1) 95% 信賴區間**
+
+$$s_p^2=\frac{4(10)+4(21.5)}{5+5-2}=\frac{126}{8}=15.75$$
+
+$$SE=\sqrt{s_p^2\left(\frac{1}{5}+\frac{1}{5}\right)}=\sqrt{6.3}=2.510,\qquad t_{0.025}(8)=2.306$$
+
+$$\mu_M-\mu_F:\ (16-11)\pm2.306\times2.510=5\pm5.79$$
+
+$$\mathbf{(-0.79,\ 10.79)}\text{ 萬元}$$
+
+**(2) 能不能說有性別歧視**
+
+信賴區間 **包含 0**，在 α = 0.05（雙尾）下不能拒絕 $H_0:\mu_M=\mu_F$。**證據不足，不能下結論說男女主管平均月薪有差異，更不能說有性別歧視。**
+
+> **觀念補充**
+>
+> - 如果一開始就問「男性是否高於女性」做右尾檢定：$t=\dfrac{5}{2.510}=1.99>t_{0.05}(8)=1.860$，會拒絕 $H_0$。單尾、雙尾的結論不同，要看題目怎麼問。這題問的是信賴區間，對應的是雙尾。
+> - 就算薪資差異顯著，也只說明「平均薪資不同」。要說是「歧視」，還要排除年資、職級、部門等其他因素，統計檢定本身證明不了因果。
 
 ### 28.
 
+**考點**：兩獨立大樣本平均數差的右尾 z 檢定
+
 Two groups of people are surveyed. In a sample of 50 drivers who are single people, the drivers average 106 miles per week for pleasure trips. In a sample of 65 married people, the drivers average 68 miles per week for pleasure trips. The sample standard deviations are 15 and 9 miles, respectively. At α = 0.01, can it be concluded that single people do more driving for pleasure trips than married people?
 
-> 解答：尚未討論
+#### 解答
+
+**思路**：兩組都是大樣本（50、65），母體標準差未知，用樣本標準差代替，做 z 檢定。
+
+① 設 1 = 單身、2 = 已婚
+
+$H_0:\mu_1-\mu_2\le0$；$H_1:\mu_1-\mu_2>0$（右尾）
+
+② α = 0.01，拒絕域 $RR=\{z>z_{0.01}=2.326\}$
+
+③ 檢定統計量
+
+$$SE=\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}=\sqrt{\frac{15^2}{50}+\frac{9^2}{65}}=\sqrt{4.5+1.246}=2.397$$
+
+$$z=\frac{106-68}{2.397}=\mathbf{15.85}$$
+
+④ 15.85 > 2.326，**拒絕 $H_0$**，p-value 幾乎是 0。
+
+結論：在 α = 0.01 下，可以說單身的人每週為休閒開車的平均里程比已婚的人多。
 
 ### 29.
+
+**考點**：單因子 ANOVA：SSTR、SSE、F 檢定
 
 The following are eight consecutive week's earnings (in US dollars) of three door-to-door vacuum cleaner salespersons employed by a given firm:
 
@@ -1287,7 +1415,41 @@ C：229, 213, 204, 220, 226, 208, 232, 196
 
 Use the 0.05 level of significance to test the null hypothesis that on the average the three salespersons' weekly earning are the same.
 
-> 解答：尚未討論
+#### 解答
+
+**思路**：三位業務員、每人 8 週，比較三個平均數 → 單因子 ANOVA。
+
+① $H_0:\mu_A=\mu_B=\mu_C$；$H_1$：至少有一個平均數不同；α = 0.05
+
+② 基本統計量
+
+| | A | B | C | 全部 |
+|---|---|---|---|---|
+| 總和 | 1713 | 1616 | 1728 | 5057 |
+| 平均 | 214.125 | 202 | 216 | 210.708 |
+| 組內離差平方和 | 2384.875 | 6692 | 1158 | 10234.875 |
+
+③ 平方和
+
+- $SSTR=8\left[(214.125-210.708)^2+(202-210.708)^2+(216-210.708)^2\right]=924.08$
+- $SSE=2384.875+6692+1158=10234.88$
+- $SST=924.08+10234.88=11158.96$
+
+④ ANOVA 表
+
+| 變異來源 | SS | df | MS | F |
+|---|---|---|---|---|
+| 業務員 | 924.08 | 2 | 462.04 | 0.948 |
+| 誤差 | 10234.88 | 21 | 487.38 | |
+| 總和 | 11158.96 | 23 | | |
+
+⑤ $F=0.948<F_{0.05}(2,21)=3.47$，**不拒絕 $H_0$**。
+
+結論：沒有足夠證據說三位業務員的平均週收入不同。
+
+> **觀念補充**
+>
+> F 小於 1 代表組間的差異甚至比組內的隨機波動還小。B 有一週只賺 129，比其他週低很多，讓 B 的組內變異特別大（SSE 有一大半來自 B），這也是 F 很小的原因之一。實務上可以先看看這種離群值是不是有特殊原因。
 
 ---
 
