@@ -1,6 +1,7 @@
 // 主題分類。新增題目時，在 QUESTION_TOPICS 補上題號對應的主題 id 即可。
 
 export const TOPICS = Object.freeze([
+  { id: 'descriptive', label: '敘述統計', tone: 'red' },
   { id: 'sampling', label: '抽樣分配', tone: 'blue' },
   { id: 'ci', label: '信賴區間', tone: 'green' },
   { id: 'test', label: '假設檢定', tone: 'red' },
@@ -34,4 +35,10 @@ export const QUESTION_TOPICS = Object.freeze({
   21: ['anova'],
   22: ['anova'],
   23: ['test'],
+  24: ['descriptive'],
+  25: ['descriptive'],
+  26: ['descriptive'],
+  27: ['ci', 'test'],
+  28: ['test'],
+  29: ['anova'],
 });

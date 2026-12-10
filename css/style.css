@@ -327,6 +327,7 @@ details[open] > summary .pm::after { transform: rotate(0deg); }
 .prose > :last-child { margin-bottom: 0; }
 .prose p, .prose ul, .prose ol, .prose table, .prose blockquote { margin: 0 0 1rem; }
 .prose ul, .prose ol { padding-left: 1.35rem; }
+.prose img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .prose li + li { margin-top: 0.3rem; }
 .prose li > p { margin: 0; }
 .prose strong { color: var(--ink-strong); font-weight: 700; }

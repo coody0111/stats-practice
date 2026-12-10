@@ -52,9 +52,9 @@ test('loadDone survives broken or missing storage', () => {
   assert.doesNotThrow(() => saveDone({ setItem: () => { throw new Error('full'); } }, new Set([1])));
 });
 
-test('every question 1-23 has at least one known topic', () => {
+test('every question 1-29 has at least one known topic', () => {
   const ids = new Set(TOPICS.map((t) => t.id));
-  for (let n = 1; n <= 23; n += 1) {
+  for (let n = 1; n <= 29; n += 1) {
     const list = QUESTION_TOPICS[n];
     assert.ok(list && list.length > 0, `question ${n} has no topic`);
     for (const id of list) assert.ok(ids.has(id), `unknown topic ${id} on ${n}`);

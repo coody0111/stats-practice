@@ -10,6 +10,7 @@
 - [第 10–13 題](#第-1013-題)
 - [第 14–18 題（自編類似題）](#第-1418-題自編類似題)
 - [第 19–23 題](#第-1923-題)
+- [第 24–29 題](#第-2429-題)
 - [題號對照表](#題號對照表)
 
 ---
@@ -1216,6 +1217,80 @@ p-value < 0.05，和 (2) 的結論一致。
 
 ---
 
+## 第 24–29 題
+
+### 24.
+
+已知 box and whisker plot：
+
+![第 24 題附圖](images/q24-1.png)
+
+1. 中位數 me = ?
+2. 全距（range）R = ?
+3. interquartile range = Q3 − Q1 = ?
+4. 偏態（skewness）sk > 0，< 0 或 = 0？
+
+> 解答：尚未討論
+
+### 25.
+
+An analysis of a set of data reveals that the first, second and third quartiles are 45, 85, and 105 respectively. Suppose that this data set has only one peak.
+
+1. What do these statistics tell you about the shape of the distribution? Explain your answer.
+2. What does the interquartile range tell you about the data?
+
+> 解答：尚未討論
+
+### 26.
+
+One of the problems which health service administration must deal is patient dissatisfaction. One common complaint centers on the amount of time that a patient must wait in order to see a doctor. In a survey to investigate waiting times, medical clinic secretaries were asked to record the waiting times (times from arrival at the clinic until seeing the doctors) for a sample of patients. The data for 1 day is given in the following table.
+
+Waiting time (minutes)：
+
+34, 43, 16, 8, 5, 29, 25, 14, 19, 26, 33, 78, 29, 2, 58, 17, 22, 45, 15, 11
+
+1. Construct a stem-and-leaf display of the data. Is the distribution symmetric, positively skewed, negatively skewed, or bimodal?
+2. Compute the sample mean, variance, and median.
+3. Compute a 10% trimmed mean. How does the trimmed mean compare in value to the mean and median calculated in part (1).
+
+> 解答：尚未討論
+
+### 27.
+
+隨機抽取某大型企業內男性及女性主管各 5 人，調查其月薪如下：（單位：萬元）
+
+| | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| 女性主管 | 9 | 12 | 8 | 10 | 16 |
+| 男性主管 | 16 | 19 | 12 | 11 | 22 |
+
+1. 請問男女主管平均月薪差異的 95% 信賴區間為何？
+2. 請問我們是否可作結論認為此大型企業在主管薪資給付上有性別歧視的現象？
+
+> 解答：尚未討論
+
+### 28.
+
+Two groups of people are surveyed. In a sample of 50 drivers who are single people, the drivers average 106 miles per week for pleasure trips. In a sample of 65 married people, the drivers average 68 miles per week for pleasure trips. The sample standard deviations are 15 and 9 miles, respectively. At α = 0.01, can it be concluded that single people do more driving for pleasure trips than married people?
+
+> 解答：尚未討論
+
+### 29.
+
+The following are eight consecutive week's earnings (in US dollars) of three door-to-door vacuum cleaner salespersons employed by a given firm:
+
+A：231, 209, 216, 243, 207, 200, 223, 184
+
+B：215, 200, 129, 230, 218, 204, 213, 207
+
+C：229, 213, 204, 220, 226, 208, 232, 196
+
+Use the 0.05 level of significance to test the null hypothesis that on the average the three salespersons' weekly earning are the same.
+
+> 解答：尚未討論
+
+---
+
 ## 題號對照表
 
 | 新題號 | 原本題號 | 新題號 | 原本題號 |
@@ -1231,4 +1306,4 @@ p-value < 0.05，和 (2) 的結論一致。
 | 9 | 範例 12.6 | | |
 | 10 | 範例 7.5 | | |
 | 11 | 範例 13.6 | | |
-| 12 | 範例 11.17 | | |
+| 12 | 範例 11.17 | 24–29 | 練習題 6 |

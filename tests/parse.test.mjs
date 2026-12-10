@@ -120,10 +120,10 @@ test('mapping table expands ranges', () => {
   assert.equal(map.get(19), '題型 669');
 });
 
-test('parses the real website.md into 23 questions', () => {
+test('parses the real website.md into 29 questions', () => {
   const md = readFileSync(new URL('../website.md', import.meta.url), 'utf8');
   const doc = parseDocument(md);
-  assert.equal(doc.questions.length, 23);
+  assert.equal(doc.questions.length, 29);
   assert.equal(doc.concepts.length, 3);
   assert.match(doc.concepts[2].title, /^中央極限定理/);
   assert.ok(!doc.concepts.some((c) => c.title.includes('英文')));
