@@ -41,4 +41,6 @@ export const QUESTION_TOPICS = Object.freeze({
   27: ['ci', 'test'],
   28: ['test'],
   29: ['anova'],
+  30: ['test'],
+  31: ['anova'],
 });
